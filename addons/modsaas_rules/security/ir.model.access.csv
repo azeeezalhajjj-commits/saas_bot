@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_modsaas_rule_viewer,access.modsaas.rule.viewer,model_modsaas_rule,modsaas_core.group_modsaas_viewer,1,0,0,0
+access_modsaas_rule_moderator,access.modsaas.rule.moderator,model_modsaas_rule,modsaas_core.group_modsaas_moderator,1,0,0,0
+access_modsaas_rule_user,access.modsaas.rule.user,model_modsaas_rule,modsaas_core.group_modsaas_user,1,0,0,0
+access_modsaas_rule_manager,access.modsaas.rule.manager,model_modsaas_rule,modsaas_core.group_modsaas_manager,1,1,1,1
+access_modsaas_rule_admin,access.modsaas.rule.admin,model_modsaas_rule,modsaas_core.group_modsaas_admin,1,1,1,1

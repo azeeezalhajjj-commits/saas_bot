@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_appeal_list" model="ir.ui.view">
+        <field name="name">modsaas.appeal.list</field>
+        <field name="model">modsaas.appeal</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="workspace_id"/>
+                <field name="case_id"/>
+                <field name="appellant_partner_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_appeal_form" model="ir.ui.view">
+        <field name="name">modsaas.appeal.form</field>
+        <field name="model">modsaas.appeal</field>
+        <field name="arch" type="xml">
+            <form string="Appeal">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="workspace_id"/>
+                            <field name="case_id"/>
+                        </group>
+                        <group>
+                            <field name="appellant_partner_id"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Appeal">
+                            <field name="reason"/>
+                        </page>
+                        <page string="Resolution">
+                            <field name="resolution_notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_modsaas_appeals" model="ir.actions.act_window">
+        <field name="name">Appeals</field>
+        <field name="res_model">modsaas.appeal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_appeals"
+        name="Appeals"
+        parent="modsaas_core.menu_modsaas_root"
+        action="modsaas_appeals.action_modsaas_appeals"
+        sequence="35"
+        groups="modsaas_core.group_modsaas_user"
+    />
+</odoo>

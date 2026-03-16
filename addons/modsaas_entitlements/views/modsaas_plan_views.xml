@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_plan_list" model="ir.ui.view">
+        <field name="name">modsaas.plan.list</field>
+        <field name="model">modsaas.plan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="product_id"/>
+                <field name="max_groups"/>
+                <field name="max_monthly_messages"/>
+                <field name="max_monthly_ai_calls"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_plan_form" model="ir.ui.view">
+        <field name="name">modsaas.plan.form</field>
+        <field name="model">modsaas.plan</field>
+        <field name="arch" type="xml">
+            <form string="Plan">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="product_id"/>
+                        </group>
+                        <group>
+                            <field name="max_groups"/>
+                            <field name="max_monthly_messages"/>
+                            <field name="max_monthly_ai_calls"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_modsaas_plans" model="ir.actions.act_window">
+        <field name="name">Plans</field>
+        <field name="res_model">modsaas.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_plans"
+        name="Plans"
+        parent="modsaas_core.menu_modsaas_configuration"
+        action="modsaas_entitlements.action_modsaas_plans"
+        sequence="30"
+        groups="modsaas_core.group_modsaas_manager"
+    />
+</odoo>

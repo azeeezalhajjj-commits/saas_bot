@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_inbound_event_list" model="ir.ui.view">
+        <field name="name">modsaas.inbound.event.list</field>
+        <field name="model">modsaas.inbound.event</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="occurred_at"/>
+                <field name="workspace_id"/>
+                <field name="platform"/>
+                <field name="event_type"/>
+                <field name="external_group_name"/>
+                <field name="author_name"/>
+                <field name="processing_state"/>
+                <field name="message_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_inbound_event_search" model="ir.ui.view">
+        <field name="name">modsaas.inbound.event.search</field>
+        <field name="model">modsaas.inbound.event</field>
+        <field name="arch" type="xml">
+            <search string="Search Inbound Events">
+                <field name="workspace_id"/>
+                <field name="platform"/>
+                <field name="event_type"/>
+                <field name="author_name"/>
+                <filter name="filter_pending" string="Pending" domain="[('processing_state', '=', 'pending')]"/>
+                <filter name="filter_error" string="Errors" domain="[('processing_state', '=', 'error')]"/>
+                <separator/>
+                <group name="group_by">
+                    <filter name="group_by_workspace" string="Workspace" context="{'group_by': 'workspace_id'}"/>
+                    <filter name="group_by_platform" string="Platform" context="{'group_by': 'platform'}"/>
+                    <filter name="group_by_state" string="State" context="{'group_by': 'processing_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_modsaas_inbound_event_form" model="ir.ui.view">
+        <field name="name">modsaas.inbound.event.form</field>
+        <field name="model">modsaas.inbound.event</field>
+        <field name="arch" type="xml">
+            <form string="Inbound Event">
+                <header>
+                    <button
+                        name="action_retry_message_sync"
+                        string="Retry Sync"
+                        type="object"
+                        class="btn-primary"
+                        invisible="processing_state != 'error'"
+                    />
+                    <field name="processing_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="workspace_id"/>
+                            <field name="platform"/>
+                            <field name="external_event_id"/>
+                            <field name="event_type"/>
+                            <field name="message_id"/>
+                        </group>
+                        <group>
+                            <field name="occurred_at"/>
+                            <field name="processed_at"/>
+                            <field name="external_group_id"/>
+                            <field name="external_group_name"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="author_external_id"/>
+                            <field name="author_name"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Normalized Content">
+                            <field name="normalized_content"/>
+                        </page>
+                        <page string="Payload">
+                            <field name="raw_payload"/>
+                        </page>
+                        <page string="Processing">
+                            <field name="processing_error"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_modsaas_inbound_events" model="ir.actions.act_window">
+        <field name="name">Inbound Events</field>
+        <field name="res_model">modsaas.inbound.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_modsaas_inbound_event_search"/>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_inbound_events"
+        name="Inbound Events"
+        parent="modsaas_core.menu_modsaas_root"
+        action="modsaas_moderation.action_modsaas_inbound_events"
+        sequence="10"
+        groups="modsaas_core.group_modsaas_user"
+    />
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_ai_provider_list" model="ir.ui.view">
+        <field name="name">modsaas.ai.provider.list</field>
+        <field name="model">modsaas.ai.provider</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="provider_type"/>
+                <field name="default_model"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_ai_provider_form" model="ir.ui.view">
+        <field name="name">modsaas.ai.provider.form</field>
+        <field name="model">modsaas.ai.provider</field>
+        <field name="arch" type="xml">
+            <form string="AI Provider">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="provider_type"/>
+                        </group>
+                        <group>
+                            <field name="default_model"/>
+                            <field name="endpoint_reference"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_modsaas_ai_providers" model="ir.actions.act_window">
+        <field name="name">AI Providers</field>
+        <field name="res_model">modsaas.ai.provider</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_ai_providers"
+        name="AI Providers"
+        parent="modsaas_core.menu_modsaas_configuration"
+        action="modsaas_ai.action_modsaas_ai_providers"
+        sequence="20"
+        groups="modsaas_core.group_modsaas_manager"
+    />
+</odoo>

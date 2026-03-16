@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_modsaas_root"
+        name="Moderation SaaS"
+        sequence="20"
+        groups="modsaas_core.group_modsaas_user,modsaas_core.group_modsaas_viewer,modsaas_core.group_modsaas_moderator,modsaas_core.group_modsaas_manager,modsaas_core.group_modsaas_admin"
+    />
+
+    <record id="action_modsaas_case_tags" model="ir.actions.act_window">
+        <field name="name">Case Tags</field>
+        <field name="res_model">modsaas.case.tag</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_configuration"
+        name="Configuration"
+        parent="modsaas_core.menu_modsaas_root"
+        sequence="90"
+        groups="modsaas_core.group_modsaas_manager,modsaas_core.group_modsaas_admin"
+    />
+
+    <menuitem
+        id="menu_modsaas_case_tags"
+        name="Case Tags"
+        parent="modsaas_core.menu_modsaas_configuration"
+        action="modsaas_core.action_modsaas_case_tags"
+        sequence="10"
+        groups="modsaas_core.group_modsaas_manager,modsaas_core.group_modsaas_admin"
+    />
+</odoo>

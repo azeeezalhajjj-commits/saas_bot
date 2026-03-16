@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_modsaas_plan_user,access.modsaas.plan.user,model_modsaas_plan,modsaas_core.group_modsaas_user,1,0,0,0
+access_modsaas_plan_manager,access.modsaas.plan.manager,model_modsaas_plan,modsaas_core.group_modsaas_manager,1,1,1,1
+access_modsaas_entitlement_user,access.modsaas.entitlement.user,model_modsaas_entitlement,modsaas_core.group_modsaas_user,1,1,1,0
+access_modsaas_entitlement_manager,access.modsaas.entitlement.manager,model_modsaas_entitlement,modsaas_core.group_modsaas_manager,1,1,1,1

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_modsaas_ai_provider_manager,access.modsaas.ai.provider.manager,model_modsaas_ai_provider,modsaas_core.group_modsaas_manager,1,1,1,1
+access_modsaas_ai_result_user,access.modsaas.ai.result.user,model_modsaas_ai_result,modsaas_core.group_modsaas_user,1,1,1,0
+access_modsaas_ai_result_manager,access.modsaas.ai.result.manager,model_modsaas_ai_result,modsaas_core.group_modsaas_manager,1,1,1,1

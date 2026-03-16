@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_modsaas_workspace_user,access.modsaas.workspace.user,model_modsaas_workspace,modsaas_core.group_modsaas_user,1,1,1,0
+access_modsaas_workspace_manager,access.modsaas.workspace.manager,model_modsaas_workspace,modsaas_core.group_modsaas_manager,1,1,1,1
+access_modsaas_workspace_member_user,access.modsaas.workspace.member.user,model_modsaas_workspace_member,modsaas_core.group_modsaas_user,1,0,0,0
+access_modsaas_workspace_member_manager,access.modsaas.workspace.member.manager,model_modsaas_workspace_member,modsaas_core.group_modsaas_manager,1,1,1,1

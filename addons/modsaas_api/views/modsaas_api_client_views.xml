@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_api_client_list" model="ir.ui.view">
+        <field name="name">modsaas.api.client.list</field>
+        <field name="model">modsaas.api.client</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="workspace_id"/>
+                <field name="auth_mode"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_api_client_form" model="ir.ui.view">
+        <field name="name">modsaas.api.client.form</field>
+        <field name="model">modsaas.api.client</field>
+        <field name="arch" type="xml">
+            <form string="API Client">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="workspace_id"/>
+                        </group>
+                        <group>
+                            <field name="auth_mode"/>
+                            <field name="secret_hint"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_modsaas_api_clients" model="ir.actions.act_window">
+        <field name="name">API Clients</field>
+        <field name="res_model">modsaas.api.client</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_api_clients"
+        name="API Clients"
+        parent="modsaas_core.menu_modsaas_configuration"
+        action="modsaas_api.action_modsaas_api_clients"
+        sequence="40"
+        groups="modsaas_core.group_modsaas_manager"
+    />
+</odoo>

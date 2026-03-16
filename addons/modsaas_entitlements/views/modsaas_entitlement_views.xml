@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_entitlement_list" model="ir.ui.view">
+        <field name="name">modsaas.entitlement.list</field>
+        <field name="model">modsaas.entitlement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="workspace_id"/>
+                <field name="plan_id"/>
+                <field name="state"/>
+                <field name="current_group_count"/>
+                <field name="current_monthly_messages"/>
+                <field name="current_monthly_ai_calls"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_entitlement_form" model="ir.ui.view">
+        <field name="name">modsaas.entitlement.form</field>
+        <field name="model">modsaas.entitlement</field>
+        <field name="arch" type="xml">
+            <form string="Entitlement">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="workspace_id"/>
+                            <field name="plan_id"/>
+                            <field name="sale_order_id"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="active_from"/>
+                            <field name="active_to"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="current_group_count"/>
+                        <field name="current_monthly_messages"/>
+                        <field name="current_monthly_ai_calls"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_modsaas_entitlements" model="ir.actions.act_window">
+        <field name="name">Entitlements</field>
+        <field name="res_model">modsaas.entitlement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_entitlements"
+        name="Entitlements"
+        parent="modsaas_core.menu_modsaas_root"
+        action="modsaas_entitlements.action_modsaas_entitlements"
+        sequence="40"
+        groups="modsaas_core.group_modsaas_user"
+    />
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_modsaas_api_client_manager,access.modsaas.api.client.manager,model_modsaas_api_client,modsaas_core.group_modsaas_manager,1,1,1,1
+access_modsaas_sync_job_user,access.modsaas.sync.job.user,model_modsaas_sync_job,modsaas_core.group_modsaas_user,1,1,1,0
+access_modsaas_sync_job_manager,access.modsaas.sync.job.manager,model_modsaas_sync_job,modsaas_core.group_modsaas_manager,1,1,1,1

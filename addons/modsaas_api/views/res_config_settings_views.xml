@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_modsaas_api" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.modsaas.api</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="ModSaaS API" name="modsaas_api" groups="modsaas_core.group_modsaas_manager">
+                    <block title="Telegram Webhook">
+                        <setting string="Telegram Bot Token">
+                            <field name="modsaas_telegram_bot_token" password="True"/>
+                            <field name="modsaas_telegram_bot_token_masked" readonly="1"/>
+                        </setting>
+                        <setting string="Telegram Webhook Base URL">
+                            <field name="modsaas_telegram_webhook_base_url" placeholder="https://example.com"/>
+                            <field name="modsaas_telegram_webhook_url" readonly="1"/>
+                        </setting>
+                        <setting string="Telegram Webhook Secret">
+                            <field name="modsaas_telegram_webhook_secret_masked" readonly="1"/>
+                            <field name="modsaas_telegram_webhook_secret_rotated_at" readonly="1"/>
+                        </setting>
+                        <setting string="Telegram Webhook Actions">
+                            <button
+                                name="action_register_telegram_webhook"
+                                string="Register Telegram Webhook"
+                                type="object"
+                                class="btn-primary"
+                            />
+                            <button
+                                name="action_rotate_telegram_webhook_secret"
+                                string="Rotate Telegram Secret"
+                                type="object"
+                                class="btn-secondary"
+                            />
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

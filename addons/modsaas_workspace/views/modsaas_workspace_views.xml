@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_workspace_tree" model="ir.ui.view">
+        <field name="name">modsaas.workspace.tree</field>
+        <field name="model">modsaas.workspace</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="owner_id"/>
+                <field name="state"/>
+                <field name="moderated_message_count"/>
+                <field name="case_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_workspace_form" model="ir.ui.view">
+        <field name="name">modsaas.workspace.form</field>
+        <field name="model">modsaas.workspace</field>
+        <field name="arch" type="xml">
+            <form string="Workspace">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="owner_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="active"/>
+                            <field name="moderated_message_count" readonly="1"/>
+                            <field name="case_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Members">
+                            <field name="member_ids">
+                                <list editable="bottom">
+                                    <field name="user_id"/>
+                                    <field name="role"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_modsaas_workspace_kanban" model="ir.ui.view">
+        <field name="name">modsaas.workspace.kanban</field>
+        <field name="model">modsaas.workspace</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="state"/>
+                <field name="moderated_message_count"/>
+                <field name="case_count"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div><field name="partner_id"/></div>
+                            <div>Status: <field name="state"/></div>
+                            <div>Messages: <field name="moderated_message_count"/></div>
+                            <div>Cases: <field name="case_count"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_modsaas_workspaces" model="ir.actions.act_window">
+        <field name="name">Workspaces</field>
+        <field name="res_model">modsaas.workspace</field>
+        <field name="view_mode">list,form,kanban</field>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_workspaces"
+        name="Workspaces"
+        parent="modsaas_core.menu_modsaas_root"
+        action="modsaas_workspace.action_modsaas_workspaces"
+        sequence="10"
+        groups="modsaas_core.group_modsaas_user"
+    />
+</odoo>

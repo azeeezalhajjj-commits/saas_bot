@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_rule_list" model="ir.ui.view">
+        <field name="name">modsaas.rule.list</field>
+        <field name="model">modsaas.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="active" optional="show"/>
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="workspace_id"/>
+                <field name="platform"/>
+                <field name="match_type"/>
+                <field name="match_value"/>
+                        <field name="action_type"/>
+                <field name="severity"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_rule_form" model="ir.ui.view">
+        <field name="name">modsaas.rule.form</field>
+        <field name="model">modsaas.rule</field>
+        <field name="arch" type="xml">
+            <form string="Moderation Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="active"/>
+                            <field name="workspace_id"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="platform"/>
+                            <field name="match_type"/>
+                            <field name="action_type"/>
+                            <field name="severity"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="match_value" placeholder="Substring or comparison value"/>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_modsaas_rule_search" model="ir.ui.view">
+        <field name="name">modsaas.rule.search</field>
+        <field name="model">modsaas.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="workspace_id"/>
+                <field name="platform"/>
+                <field name="action_type"/>
+                <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="filter_platform_telegram" string="Telegram" domain="[('platform', '=', 'telegram')]"/>
+                <filter name="filter_platform_discord" string="Discord" domain="[('platform', '=', 'discord')]"/>
+                <filter name="filter_action_violation" string="Create Violation" domain="[('action_type', '=', 'create_violation')]"/>
+                <filter name="filter_action_case" string="Create Case" domain="[('action_type', '=', 'create_case')]"/>
+                <filter name="filter_action_both" string="Create Both" domain="[('action_type', '=', 'create_both')]"/>
+                <filter name="filter_action_auto_delete" string="Auto Delete" domain="[('action_type', '=', 'auto_delete_message')]"/>
+                <filter name="filter_action_auto_warn" string="Auto Warn" domain="[('action_type', '=', 'auto_warn_user')]"/>
+                <separator/>
+                <group name="group_by">
+                    <filter name="group_workspace" string="Workspace" context="{'group_by': 'workspace_id'}"/>
+                    <filter name="group_platform" string="Platform" context="{'group_by': 'platform'}"/>
+                    <filter name="group_action_type" string="Action Type" context="{'group_by': 'action_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_modsaas_rules" model="ir.actions.act_window">
+        <field name="name">Rules</field>
+        <field name="res_model">modsaas.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="modsaas_rules.view_modsaas_rule_search"/>
+    </record>
+</odoo>

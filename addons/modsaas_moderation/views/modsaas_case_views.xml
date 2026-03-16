@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_case_tree" model="ir.ui.view">
+        <field name="name">modsaas.case.tree</field>
+        <field name="model">modsaas.case</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="workspace_id"/>
+                <field name="assignee_id"/>
+                <field name="severity"/>
+                <field name="state"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_case_form" model="ir.ui.view">
+        <field name="name">modsaas.case.form</field>
+        <field name="model">modsaas.case</field>
+        <field name="arch" type="xml">
+            <form string="Moderation Case">
+                <header>
+                    <button
+                        name="action_delete_telegram_message"
+                        string="Delete Message"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not message_id or message_id.platform != 'telegram'"
+                    />
+                    <button
+                        name="action_warn_telegram_user"
+                        string="Warn User"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not message_id or message_id.platform != 'telegram'"
+                    />
+                    <button
+                        name="action_mute_telegram_user"
+                        string="Mute User"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not message_id or message_id.platform != 'telegram'"
+                    />
+                    <button
+                        name="action_ban_telegram_user"
+                        string="Ban User"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not message_id or message_id.platform != 'telegram'"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="workspace_id"/>
+                            <field name="message_id"/>
+                            <field name="assignee_id"/>
+                        </group>
+                        <group>
+                            <field name="severity"/>
+                            <field name="state"/>
+                            <field name="action_taken"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Summary">
+                            <field name="summary"/>
+                            <field name="description"/>
+                        </page>
+                        <page string="Violations">
+                            <field name="violation_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="rule_code"/>
+                                    <field name="score"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Decision">
+                            <field name="decision_notes"/>
+                            <field name="resolution_note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_modsaas_case_kanban" model="ir.ui.view">
+        <field name="name">modsaas.case.kanban</field>
+        <field name="model">modsaas.case</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="workspace_id"/>
+                <field name="severity"/>
+                <field name="assignee_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div><field name="workspace_id"/></div>
+                            <div>Severity: <field name="severity"/></div>
+                            <div>Owner: <field name="assignee_id"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_modsaas_cases" model="ir.actions.act_window">
+        <field name="name">Cases</field>
+        <field name="res_model">modsaas.case</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_cases"
+        name="Cases"
+        parent="modsaas_core.menu_modsaas_root"
+        action="modsaas_moderation.action_modsaas_cases"
+        sequence="30"
+        groups="modsaas_core.group_modsaas_user"
+    />
+</odoo>

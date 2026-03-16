@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_group_connection_list" model="ir.ui.view">
+        <field name="name">modsaas.group.connection.list</field>
+        <field name="model">modsaas.group.connection</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="workspace_id"/>
+                <field name="platform"/>
+                <field name="external_group_name"/>
+                <field name="external_group_id"/>
+                <field name="state"/>
+                <field name="last_event_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_group_connection_form" model="ir.ui.view">
+        <field name="name">modsaas.group.connection.form</field>
+        <field name="model">modsaas.group.connection</field>
+        <field name="arch" type="xml">
+            <form string="Connected Group">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="workspace_id"/>
+                            <field name="platform"/>
+                            <field name="external_group_name"/>
+                            <field name="external_group_id"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="webhook_reference"/>
+                            <field name="last_event_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sync">
+                            <field name="last_sync_error"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_modsaas_group_connections" model="ir.actions.act_window">
+        <field name="name">Groups</field>
+        <field name="res_model">modsaas.group.connection</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_group_connections"
+        name="Groups"
+        parent="modsaas_core.menu_modsaas_root"
+        action="modsaas_group.action_modsaas_group_connections"
+        sequence="15"
+        groups="modsaas_core.group_modsaas_user"
+    />
+</odoo>

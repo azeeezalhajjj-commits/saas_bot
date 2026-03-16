@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_modsaas_inbound_event_user,access.modsaas.inbound.event.user,model_modsaas_inbound_event,modsaas_core.group_modsaas_user,1,1,1,0
+access_modsaas_inbound_event_manager,access.modsaas.inbound.event.manager,model_modsaas_inbound_event,modsaas_core.group_modsaas_manager,1,1,1,1
+access_modsaas_message_user,access.modsaas.message.user,model_modsaas_message,modsaas_core.group_modsaas_user,1,1,1,0
+access_modsaas_message_manager,access.modsaas.message.manager,model_modsaas_message,modsaas_core.group_modsaas_manager,1,1,1,1
+access_modsaas_case_user,access.modsaas.case.user,model_modsaas_case,modsaas_core.group_modsaas_user,1,1,1,0
+access_modsaas_case_manager,access.modsaas.case.manager,model_modsaas_case,modsaas_core.group_modsaas_manager,1,1,1,1
+access_modsaas_violation_user,access.modsaas.violation.user,model_modsaas_violation,modsaas_core.group_modsaas_user,1,1,1,0
+access_modsaas_violation_manager,access.modsaas.violation.manager,model_modsaas_violation,modsaas_core.group_modsaas_manager,1,1,1,1

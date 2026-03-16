@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_modsaas_ai_result_list" model="ir.ui.view">
+        <field name="name">modsaas.ai.result.list</field>
+        <field name="model">modsaas.ai.result</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="scored_at"/>
+                <field name="workspace_id"/>
+                <field name="message_id"/>
+                <field name="provider_id"/>
+                <field name="score"/>
+                <field name="outcome"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_modsaas_ai_result_form" model="ir.ui.view">
+        <field name="name">modsaas.ai.result.form</field>
+        <field name="model">modsaas.ai.result</field>
+        <field name="arch" type="xml">
+            <form string="AI Result">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="workspace_id"/>
+                            <field name="message_id"/>
+                            <field name="provider_id"/>
+                        </group>
+                        <group>
+                            <field name="score"/>
+                            <field name="outcome"/>
+                            <field name="scored_at"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="labels"/>
+                        <field name="explanation"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_modsaas_ai_results" model="ir.actions.act_window">
+        <field name="name">AI Results</field>
+        <field name="res_model">modsaas.ai.result</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_modsaas_ai_results"
+        name="AI Results"
+        parent="modsaas_core.menu_modsaas_root"
+        action="modsaas_ai.action_modsaas_ai_results"
+        sequence="30"
+        groups="modsaas_core.group_modsaas_user"
+    />
+</odoo>

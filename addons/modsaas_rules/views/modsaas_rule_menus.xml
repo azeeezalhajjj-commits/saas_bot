@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_modsaas_rules"
+        name="Rules"
+        parent="modsaas_core.menu_modsaas_root"
+        action="modsaas_rules.action_modsaas_rules"
+        sequence="25"
+        groups="modsaas_core.group_modsaas_viewer,modsaas_core.group_modsaas_moderator,modsaas_core.group_modsaas_manager,modsaas_core.group_modsaas_admin,modsaas_core.group_modsaas_user"
+    />
+</odoo>
